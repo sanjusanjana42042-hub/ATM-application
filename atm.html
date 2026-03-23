@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ATM Application</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f2f2f2;
+        }
+        .atm {
+            width: 350px;
+            margin: 80px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+            text-align: center;
+        }
+        input, button {
+            width: 90%;
+            padding: 8px;
+            margin: 8px 0;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        #menu {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="atm">
+    <h2>ATM Login</h2>
+
+    <div id="login">
+        <input type="password" id="pin" placeholder="Enter PIN">
+        <button onclick="login()">Login</button>
+        <p id="msg"></p>
+    </div>
+
+    <div id="menu">
+        <h3>ATM Menu</h3>
+        <button onclick="balance()">Balance Enquiry</button>
+        <button onclick="withdraw()">Cash Withdrawal</button>
+        <button onclick="miniStatement()">Mini Statement</button>
+        <button onclick="exitATM()">Exit</button>
+        <p id="result"></p>
+    </div>
+</div>
+
+<script>
+    let correctPIN = "1234";
+    let balanceAmount = 10000;
+
+    function login() {
+        let pin = document.getElementById("pin").value;
+
+        if (pin === "") {
+            document.getElementById("msg").innerText = "Please enter PIN";
+        }
+        else if (pin === correctPIN) {
+            document.getElementById("login").style.display = "none";
+            document.getElementById("menu").style.display = "block";
+        }
+        else {
+            document.getElementById("msg").innerText = "Invalid PIN";
+        }
+    }
+
+    function balance() {
+        document.getElementById("result").innerText =
+            "Your balance is ₹" + balanceAmount;
+    }
+
+    function withdraw() {
+        let amount = prompt("Enter amount to withdraw");
+
+        if (amount == "" || amount == null) {
+            document.getElementById("result").innerText = "Enter valid amount";
+        }
+        else if (amount <= 0) {
+            document.getElementById("result").innerText = "Invalid amount";
+        }
+        else if (amount > balanceAmount) {
+            document.getElementById("result").innerText =
+                "Insufficient balance";
+        }
+        else {
+            balanceAmount -= amount;
+            document.getElementById("result").innerText =
+                "Please collect cash ₹" + amount;
+        }
+    }
+
+    function miniStatement() {
+        document.getElementById("result").innerText =
+            "Last Transaction: Balance ₹" + balanceAmount;
+    }
+
+    function exitATM() {
+        alert("Thank you for using ATM");
+        location.reload();
+    }
+</script>
+
+</body>
+</html>
